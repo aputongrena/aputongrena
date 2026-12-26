@@ -68,8 +68,8 @@ ROS 2 Jazzy + Nav2 + Slam Toolbox C++17 autonomous navigation practice (`AMCL` +
 
 #### Research &amp; Edge Hardware Highlights
 
-- **HomeLite-YOLO** — Lightweight real-time visual obstacle detection and zero-inference-overhead knowledge distillation research for indoor service robots (**TensorRT FP16** deployment).
-- **Jetson Nano Real-Robot Deployment ([`aputongrena/roslander-jetson-nav`](https://github.com/aputongrena/roslander-jetson-nav))** &nbsp;[![CI](https://github.com/aputongrena/roslander-jetson-nav/actions/workflows/ci.yml/badge.svg)](https://github.com/aputongrena/roslander-jetson-nav/actions/workflows/ci.yml) — Hiwonder ROSLander (`ROS Melodic`) production-safe upgrade suite with static Ethernet direct link, IMU heading hold, `±π` LiDAR fail-safe stop, read-only self-check, offline FPV web cockpit v2.0 (`:8889`), and **28 offline unit tests**.
+- **HomeLite-YOLO** — Lightweight real-time visual obstacle detection and zero-inference-overhead knowledge distillation research for indoor service robots (**2.57M** Params `-14.55%` · **7.20** GFLOPs `-11.01%` · **7.05 MB** TRT FP16 engine `-36.8%` · **316.7 FPS** E2E, `P90 3.171 ms` · **mAP@0.5 `+2.87 pt`**, `p=0.0012`; manuscript under submission).
+- **Jetson Nano Real-Robot Deployment ([`aputongrena/roslander-jetson-nav`](https://github.com/aputongrena/roslander-jetson-nav))** &nbsp;[![CI](https://github.com/aputongrena/roslander-jetson-nav/actions/workflows/ci.yml/badge.svg)](https://github.com/aputongrena/roslander-jetson-nav/actions/workflows/ci.yml) — Hiwonder ROSLander (`ROS Melodic`) production-safe upgrade suite with static Ethernet direct link, IMU heading hold, `±π` LiDAR fail-safe stop, read-only self-check, offline FPV web cockpit v2.1 (`:8889`, safe remote AI control API & 5 Hz depth colormap), and **42 offline unit tests**.
 
 ---
 
