@@ -69,7 +69,7 @@ ROS 2 Jazzy + Nav2 + Slam Toolbox C++17 autonomous navigation practice (`AMCL` +
 #### Research &amp; Edge Hardware Highlights
 
 - **HomeLite-YOLO** — Lightweight real-time visual obstacle detection and zero-inference-overhead knowledge distillation research for indoor service robots (**TensorRT FP16** deployment).
-- **Jetson Nano Real-Robot Deployment** — Hiwonder ROSLander on-robot deployment featuring static Ethernet direct link and auto-started FPV web cockpit.
+- **Jetson Nano Real-Robot Deployment ([`aputongrena/roslander-jetson-nav`](https://github.com/aputongrena/roslander-jetson-nav))** &nbsp;[![CI](https://github.com/aputongrena/roslander-jetson-nav/actions/workflows/ci.yml/badge.svg)](https://github.com/aputongrena/roslander-jetson-nav/actions/workflows/ci.yml) — Hiwonder ROSLander (`ROS Melodic`) production-safe upgrade suite with static Ethernet direct link, IMU heading hold, `±π` LiDAR fail-safe stop, read-only self-check, offline FPV web cockpit v2.0 (`:8889`), and **28 offline unit tests**.
 
 ---
 
