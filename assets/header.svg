@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">Ruiqi Li (@aputongrena) — Robotics Navigation</title>
+  <desc id="banner-desc">Minimalist dark-mode engineering banner featuring a 2D occupancy grid, LiDAR scan fan, differential-drive robot marker, and A-star path.</desc>
+
+  <defs>
+    <!-- Deep-space slate canvas gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="55%" stop-color="#0D1321" />
+      <stop offset="100%" stop-color="#0B1626" />
+    </linearGradient>
+
+    <!-- Soft ambient radial glow behind LiDAR origin -->
+    <radialGradient id="lidar-glow" cx="745" cy="118" r="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.14" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#0D1321" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Horizontal fade mask so the grid dissolves smoothly toward the text side -->
+    <linearGradient id="grid-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="62%" stop-color="#FFFFFF" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.85" />
+    </linearGradient>
+
+    <mask id="grid-mask">
+      <rect x="0" y="0" width="960" height="220" fill="url(#grid-fade)" />
+    </mask>
+
+    <!-- 2D Occupancy Grid minor pattern (20px = 1 cell) -->
+    <pattern id="occ-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#334155" stroke-width="0.65" stroke-opacity="0.55" />
+    </pattern>
+
+    <!-- Accent gradient for left edge indicator and divider -->
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="55%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Clip inside rounded banner card -->
+    <clipPath id="card-clip">
+      <rect x="1" y="1" width="958" height="218" rx="12" ry="12" />
+    </clipPath>
+  </defs>
+
+  <!-- Card frame (looks crisp on both GitHub Light and Dark themes) -->
+  <g clip-path="url(#card-clip)">
+    <rect x="0" y="0" width="960" height="220" fill="url(#bg-grad)" />
+    <rect x="0" y="0" width="960" height="220" fill="url(#lidar-glow)" />
+
+    <!-- Right-side faded occupancy grid map -->
+    <g mask="url(#grid-mask)">
+      <rect x="0" y="0" width="960" height="220" fill="url(#occ-grid)" />
+    </g>
+
+    <!-- Subtle top accent bar -->
+    <rect x="0" y="0" width="960" height="2" fill="url(#accent-line)" opacity="0.7" />
+
+    <!-- Geometric Robotics Motif: Occupancy obstacles + LiDAR fan + A* path -->
+    <g id="robotics-motif" transform="translate(0, 0)">
+      <!-- Occupied cells (minimalist floorplan blocks with inflation outlines) -->
+      <g fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="0.8">
+        <!-- Soft inflation margins (dashed) -->
+        <rect x="612" y="34" width="56" height="56" rx="4" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-dasharray="3 3" />
+        <rect x="794" y="114" width="76" height="56" rx="4" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-dasharray="3 3" />
+        <!-- Actual occupied map blocks -->
+        <rect x="620" y="42" width="40" height="40" rx="2" fill="#172033" stroke="#475569" stroke-opacity="0.7" />
+        <rect x="802" y="122" width="60" height="40" rx="2" fill="#172033" stroke="#475569" stroke-opacity="0.7" />
+        <rect x="740" y="22" width="80" height="18" rx="2" fill="#172033" stroke="#475569" stroke-opacity="0.55" />
+        <!-- Subtle room boundary wall segments -->
+        <path d="M 560 18 L 930 18 L 930 202 L 620 202" fill="none" stroke="#334155" stroke-width="1.2" stroke-opacity="0.55" />
+      </g>
+
+      <!-- Concentric LiDAR range rings centered at robot (745, 118) -->
+      <g fill="none" stroke="#38BDF8" stroke-dasharray="2 4">
+        <circle cx="745" cy="118" r="44" stroke-opacity="0.24" stroke-width="0.9" />
+        <circle cx="745" cy="118" r="88" stroke-opacity="0.18" stroke-width="0.9" />
+        <circle cx="745" cy="118" r="132" stroke-opacity="0.11" stroke-width="0.9" />
+      </g>
+
+      <!-- LiDAR scan rays (270-deg style fan) -->
+      <g stroke="#22D3EE" stroke-width="0.75" stroke-opacity="0.22">
+        <line x1="745" y1="118" x2="646" y2="70" />
+        <line x1="745" y1="118" x2="660" y2="62" />
+        <line x1="745" y1="118" x2="679" y2="48" />
+        <line x1="745" y1="118" x2="708" y2="34" />
+        <line x1="745" y1="118" x2="740" y2="40" />
+        <line x1="745" y1="118" x2="770" y2="40" />
+        <line x1="745" y1="118" x2="800" y2="40" />
+        <line x1="745" y1="118" x2="820" y2="40" />
+        <line x1="745" y1="118" x2="846" y2="54" />
+        <line x1="745" y1="118" x2="872" y2="76" />
+        <line x1="745" y1="118" x2="882" y2="104" />
+        <line x1="745" y1="118" x2="802" y2="122" />
+        <line x1="745" y1="118" x2="802" y2="138" />
+        <line x1="745" y1="118" x2="796" y2="162" />
+        <line x1="745" y1="118" x2="766" y2="196" />
+        <line x1="745" y1="118" x2="718" y2="198" />
+        <line x1="745" y1="118" x2="674" y2="184" />
+      </g>
+
+      <!-- Subtle 270-deg LiDAR sector arc fill aligned to robot heading (-42 deg) -->
+      <path d="M 745 118 L 663.1 113.7 A 82 82 0 1 1 740.7 199.9 Z" fill="#22D3EE" fill-opacity="0.04" />
+
+      <!-- Hit point dots on walls/obstacles -->
+      <g fill="#22D3EE" fill-opacity="0.72">
+        <circle cx="660" cy="62" r="1.8" />
+        <circle cx="740" cy="40" r="1.8" />
+        <circle cx="770" cy="40" r="1.8" />
+        <circle cx="800" cy="40" r="1.8" />
+        <circle cx="820" cy="40" r="1.8" />
+        <circle cx="802" cy="122" r="1.8" />
+        <circle cx="802" cy="138" r="1.8" />
+        <circle cx="660" cy="78" r="1.6" />
+      </g>
+
+      <!-- Hand-written A* planned path (robot -> goal) -->
+      <polyline points="745,118 725,118 705,138 685,158 645,158 625,138 605,118"
+                fill="none" stroke="#34D399" stroke-width="1.4" stroke-opacity="0.35" stroke-dasharray="4 3" />
+      <polyline points="745,118 765,98 785,78 825,78 845,78 865,62 890,62"
+                fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92" />
+
+      <!-- Past trajectory breadcrumb dots -->
+      <g fill="#64748B" fill-opacity="0.6">
+        <circle cx="605" cy="118" r="1.5" />
+        <circle cx="635" cy="148" r="1.5" />
+        <circle cx="675" cy="158" r="1.5" />
+        <circle cx="715" cy="128" r="1.5" />
+      </g>
+
+      <!-- Target Goal waypoint marker -->
+      <g transform="translate(890, 62)">
+        <circle cx="0" cy="0" r="8" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.2" />
+        <circle cx="0" cy="0" r="2.8" fill="#34D399" />
+      </g>
+
+      <!-- Differential-drive robot footprint at (745, 118) -->
+      <g transform="translate(745, 118) rotate(-42)">
+        <!-- Left & right drive wheels -->
+        <rect x="-6" y="-12" width="12" height="3.2" rx="1" fill="#38BDF8" fill-opacity="0.85" />
+        <rect x="-6" y="8.8" width="12" height="3.2" rx="1" fill="#38BDF8" fill-opacity="0.85" />
+        <!-- Chassis circle -->
+        <circle cx="0" cy="0" r="9.5" fill="#0F172A" stroke="#22D3EE" stroke-width="1.8" />
+        <!-- Heading vector arrow -->
+        <line x1="0" y1="0" x2="14" y2="0" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" />
+        <polygon points="16,0 12,-2.6 12,2.6" fill="#34D399" />
+      </g>
+
+      <!-- Minimal HUD monospace telemetry labels -->
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.06em" fill="#64748B">
+        <text x="844" y="48" fill="#34D399" fill-opacity="0.88">GOAL</text>
+        <text x="618" y="30" fill="#94A3B8" fill-opacity="0.62">OCC_MAP 0.05m</text>
+        <text x="820" y="191" fill="#38BDF8" fill-opacity="0.62">SCAN 270° · A*</text>
+      </g>
+    </g>
+
+    <!-- Corner framing ticks (subtle technical blueprint detail) -->
+    <g stroke="#334155" stroke-width="1.2" fill="none" opacity="0.85">
+      <path d="M 18 32 L 18 18 L 32 18" />
+      <path d="M 942 32 L 942 18 L 928 18" />
+      <path d="M 18 188 L 18 202 L 32 202" />
+      <path d="M 942 188 L 942 202 L 928 202" />
+    </g>
+
+    <!-- Left Typography Zone -->
+    <g transform="translate(52, 0)">
+      <!-- Eyebrow status line -->
+      <circle cx="5" cy="57" r="3.4" fill="#34D399" />
+      <text x="16" y="61"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+            font-size="11"
+            font-weight="600"
+            letter-spacing="0.14em"
+            fill="#94A3B8">AUTONOMOUS MOBILE ROBOTICS</text>
+
+      <!-- Main Name + GitHub Handle -->
+      <text x="0" y="110"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+            font-size="40"
+            font-weight="700"
+            letter-spacing="-0.02em"
+            fill="#F8FAFC">Ruiqi Li <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="21" font-weight="500" fill="#38BDF8" dx="4">(@aputongrena)</tspan></text>
+
+      <!-- Core positioning line -->
+      <text x="0" y="142"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+            font-size="15.5"
+            font-weight="400"
+            letter-spacing="0.01em"
+            fill="#CBD5E1">Robotics Navigation · ROS 2 · Isaac Sim · Edge Vision</text>
+
+      <!-- Subtle gradient rule -->
+      <rect x="0" y="159" width="380" height="1" fill="url(#accent-line)" opacity="0.65" />
+
+      <!-- Compact terminal stack strip -->
+      <text x="0" y="180"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+            font-size="10.5"
+            letter-spacing="0.07em"
+            fill="#64748B">NAV2 <tspan fill="#334155">|</tspan> SLAM TOOLBOX <tspan fill="#334155">|</tspan> PHYSX <tspan fill="#334155">|</tspan> C++17 / PYTHON <tspan fill="#334155">|</tspan> TENSORRT</text>
+    </g>
+  </g>
+
+  <!-- Crisp rounded outer border -->
+  <rect x="0.75" y="0.75" width="958.5" height="218.5" rx="12" ry="12" fill="none" stroke="#30363D" stroke-width="1.2" />
+</svg>
