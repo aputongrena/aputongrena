@@ -52,11 +52,12 @@
 
 #### [`aputongrena/isaac-sweeper-ros2`](https://github.com/aputongrena/isaac-sweeper-ros2) &nbsp;[![CI](https://github.com/aputongrena/isaac-sweeper-ros2/actions/workflows/ci.yml/badge.svg)](https://github.com/aputongrena/isaac-sweeper-ros2/actions/workflows/ci.yml) &nbsp;[![Live Demo](https://img.shields.io/badge/Live_Demo-DWA_Viewer-38BDF8?style=flat-square)](https://aputongrena.github.io/demos/dwa-viewer/)
 
-PhysX differential-drive simulation + `sudo`-free cross-process ROS 2 real-time 2D occupancy grid mapping + hand-written A\* multi-goal autonomous navigation loop + **pure-Python DWA local planner &amp; 6-scenario benchmark** (**127 offline unit tests + CI**).
+PhysX differential-drive simulation + `sudo`-free cross-process ROS 2 real-time 2D occupancy grid mapping + hand-written A\* multi-goal autonomous navigation loop + **pure-Python DWA local planner &amp; 6-scenario benchmark** (**182 offline unit tests + CI**).
 
 - **Stack:** NVIDIA Isaac Sim 6.2 · bundled ROS 2 Humble (`rmw_fastrtps_cpp`) · Log-Odds 2D Grid · BFS Costmap · 8-neighbour A\* · Pure Pursuit · **DWA (`src/dwa_local_planner.py`)**
 - **Recorded run (v3.2):** `30.00 s` sim time · `13.92 m` real physical travel · `73.1%` map coverage · `4/4` goals reached (`G1 → G2 → G3 → DOCK`) · zero ground-truth shortcuts
 - **DWA vs Pure Pursuit (6 scenarios):** collision-free arrival doubled **`33.3% → 66.7%`** (`4/6` zero-collision runs) · offline interactive replay: **[DWA Replay Viewer](https://aputongrena.github.io/demos/dwa-viewer/)**
+- **Nav2-style Inflation Layer + Path Smoother:** exponential decay costmap + gradient/cubic-spline smoother with collision-safe fallback (max curvature **`-47.8%`**, mean safety margin nearly doubled **`+0.027 → +0.053 m`**)
 - **Engineering discipline:** simulation-time header stamping, `RTLD_GLOBAL` `.so` preload bypassing system ROS 2 installs, bounded callback draining & velocity safety clamping
 
 <div align="center">
