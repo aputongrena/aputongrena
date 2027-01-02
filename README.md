@@ -53,12 +53,12 @@
 
 #### [`aputongrena/isaac-sweeper-ros2`](https://github.com/aputongrena/isaac-sweeper-ros2) &nbsp;[![CI](https://github.com/aputongrena/isaac-sweeper-ros2/actions/workflows/ci.yml/badge.svg)](https://github.com/aputongrena/isaac-sweeper-ros2/actions/workflows/ci.yml) &nbsp;[![Live Demo](https://img.shields.io/badge/Live_Demo-DWA_Viewer-38BDF8?style=flat-square)](https://aputongrena.github.io/demos/dwa-viewer/)
 
-PhysX differential-drive simulation + `sudo`-free cross-process ROS 2 real-time 2D occupancy grid mapping + hand-written A\* multi-goal autonomous navigation loop + **pure-Python DWA / inflation / path smoother** + **v3 dynamic pedestrians &amp; GPU-batched MPPI** + **v4 GPU-parallel PPO-RL policy** (**271 offline unit tests + CI**).
+PhysX differential-drive simulation + `sudo`-free cross-process ROS 2 real-time 2D occupancy grid mapping + hand-written A\* multi-goal autonomous navigation loop + **pure-Python DWA / inflation / path smoother** + **v3 GPU-batched MPPI** + **v4–v6 CAPS-PPO, 2D CBF/TTC safety shield &amp; 32×32 CNN+LiDAR multimodal policy** (**332 offline unit tests + CI · 1,023+ total across 5 public repos**).
 
-- **Stack:** NVIDIA Isaac Sim 6.2 · bundled ROS 2 Humble (`rmw_fastrtps_cpp`) · Log-Odds 2D Grid · BFS/Exponential Costmap · 8-neighbour A\* · Pure Pursuit · **DWA &amp; `path_smoother.py`** · **PyTorch CUDA-Graph MPPI** · **PPO-RL (`src/rl_ppo_policy.py`, 93.2 KB NumPy)**
+- **Stack:** NVIDIA Isaac Sim 6.2 · bundled ROS 2 Humble (`rmw_fastrtps_cpp`) · Log-Odds 2D Grid · BFS/Exponential Costmap · 8-neighbour A\* · Pure Pursuit · **DWA &amp; `path_smoother.py`** · **PyTorch CUDA-Graph MPPI** · **CAPS-PPO v5 (`93.4 KB`), Safety Shield (`0.24 ms`) &amp; v6 32×32 CNN+LiDAR (`186.5 KB` NumPy)**
 - **Recorded run (v3.2):** `30.00 s` sim time · `13.92 m` real physical travel · `73.1%` map coverage · `4/4` goals reached (`G1 → G2 → G3 → DOCK`) · zero ground-truth shortcuts
 - **DWA + Inflation Smoother (6 scenarios):** collision-free arrival doubled **`33.3% → 66.7%`**, max curvature **`−47.8% / −45.2%`** (mean/worst), mean safety margin **`+0.027 → +0.053 m`**
-- **v3 GPU-MPPI + v4 PPO-RL (RTX 5090 GPU 1, 8 dynamic scenes):** `GPU-MPPI (1024)` cut collisions **`75.0% → 25.0%`** (CUDA Graph `3.598–3.713 ms`, `13.9×` vs CPU at `K=4096`, peak **`675.3M traj-steps/s`**); **`PPO-RL (v4)`** (`B=1024` / `8.0M` steps / `86.72%` held-out) achieved **`100% (8/8)` safe arrival, `0.0%` collisions, `8.81 s`, `93.2 KB` / `0.315 ms` CPU** (smoothness trade-off: `1.144` vs MPPI `0.527 rad/s²`) · **[DWA/MPPI Replay Viewer](https://aputongrena.github.io/demos/dwa-viewer/)**
+- **v3–v6 Dynamic &amp; Sim-to-Real Benchmarks (RTX 5090 GPU 1):** `GPU-MPPI (1024)` cut collisions **`75.0% → 25.0%`** (CUDA Graph `3.598–3.713 ms`, **`675.3M traj-steps/s`**); **v5 3-seed CAPS-PPO + Shield** (`42/100/2027 × 13.76M`) cut smoothness **`1.144 → 0.326 rad/s²`** (`8/8 100%`, **`2.17%`** clean intv, 1,000-ep harsh hits **`22.0% → 13.0%`**, `83.4%` SR); **v6 32×32 CNN+LiDAR (BF16, `−35.6%` VRAM)** reached **`100% / 8.90 s / 0.323 rad/s² / 1.25%` intv**, **`84.70%` (`12.20%` hits)** on 1,000-ep `60°` blind stress, and **`80.67%` vs v5 `75.00%`** under `30%` dropout + **`90°` blind sector** · **[DWA/MPPI Replay Viewer](https://aputongrena.github.io/demos/dwa-viewer/)**
 - **Engineering discipline:** simulation-time header stamping, `RTLD_GLOBAL` `.so` preload bypassing system ROS 2 installs, bounded callback draining & velocity safety clamping
 
 <div align="center">
@@ -66,6 +66,12 @@ PhysX differential-drive simulation + `sudo`-free cross-process ROS 2 real-time 
     <img src="https://raw.githubusercontent.com/aputongrena/isaac-sweeper-ros2/main/assets/demo_nav_a_star.gif" alt="Isaac Sweeper ROS2 — autonomous mapping and A* navigation demo" width="680" />
   </a>
 </div>
+
+<br />
+
+#### [`aputongrena/cuda-nav-kernels`](https://github.com/aputongrena/cuda-nav-kernels) &nbsp;[![CI](https://github.com/aputongrena/cuda-nav-kernels/actions/workflows/ci.yml/badge.svg)](https://github.com/aputongrena/cuda-nav-kernels/actions/workflows/ci.yml)
+
+Hand-written **native CUDA C++ (`sm_120`, `nvcc 12.8`, 0 B stack frame / 0 B register spill)** navigation kernels, strict C++17 (`-Wall -Wextra -Werror`) CPU references, `pybind11`/`ctypes` bindings, and **TensorRT 11.5 strongly-typed FP16** deployment benchmarks on idle RTX 5090 GPU 1 (**12 C++/Python/CUDA test suites, CI green**): **Flash-MPPI** `B=256, K=4096, T=32, M=16` in **`1.71 ms` (`19.68B traj-steps/s`)** — **`6,394×`** vs NumPy (`6,500×` at `K=1024`), **`41.9×`** vs PyTorch Eager, **`49.0×`** vs CUDA Graph, **`0.00 MiB` extra VRAM** (vs `+14,717 MiB`), single-robot `B=1, K=1024` **`50.8 μs`**; **exact 2D EDT + Nav2 inflation** `1024²` in **`434.2 μs`** (**`78.2×`** vs CPU, **`0.00e+00` bit-exact**); **TRT FP16 + CUDA Graph PPO MLP** `B=1` **`5.9 μs`** / `B=256` **`13.5 μs` (`18.98M inf/s`)**.
 
 <br />
 
