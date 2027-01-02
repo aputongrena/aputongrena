@@ -53,12 +53,12 @@
 
 #### [`aputongrena/isaac-sweeper-ros2`](https://github.com/aputongrena/isaac-sweeper-ros2) &nbsp;[![CI](https://github.com/aputongrena/isaac-sweeper-ros2/actions/workflows/ci.yml/badge.svg)](https://github.com/aputongrena/isaac-sweeper-ros2/actions/workflows/ci.yml) &nbsp;[![Live Demo](https://img.shields.io/badge/Live_Demo-DWA_Viewer-38BDF8?style=flat-square)](https://aputongrena.github.io/demos/dwa-viewer/)
 
-PhysX differential-drive simulation + `sudo`-free cross-process ROS 2 real-time 2D occupancy grid mapping + hand-written A\* multi-goal autonomous navigation loop + **pure-Python DWA / inflation / path smoother** + **v3 dynamic pedestrians &amp; GPU-batched MPPI (CUDA Graph + NumPy)** (**248 offline unit tests + CI**, CUDA parity `diff=0.0`).
+PhysX differential-drive simulation + `sudo`-free cross-process ROS 2 real-time 2D occupancy grid mapping + hand-written A\* multi-goal autonomous navigation loop + **pure-Python DWA / inflation / path smoother** + **v3 dynamic pedestrians &amp; GPU-batched MPPI** + **v4 GPU-parallel PPO-RL policy** (**271 offline unit tests + CI**).
 
-- **Stack:** NVIDIA Isaac Sim 6.2 · bundled ROS 2 Humble (`rmw_fastrtps_cpp`) · Log-Odds 2D Grid · BFS/Exponential Costmap · 8-neighbour A\* · Pure Pursuit · **DWA &amp; `path_smoother.py`** · **PyTorch CUDA-Graph MPPI (`src/mppi_controller.py`)**
+- **Stack:** NVIDIA Isaac Sim 6.2 · bundled ROS 2 Humble (`rmw_fastrtps_cpp`) · Log-Odds 2D Grid · BFS/Exponential Costmap · 8-neighbour A\* · Pure Pursuit · **DWA &amp; `path_smoother.py`** · **PyTorch CUDA-Graph MPPI** · **PPO-RL (`src/rl_ppo_policy.py`, 93.2 KB NumPy)**
 - **Recorded run (v3.2):** `30.00 s` sim time · `13.92 m` real physical travel · `73.1%` map coverage · `4/4` goals reached (`G1 → G2 → G3 → DOCK`) · zero ground-truth shortcuts
 - **DWA + Inflation Smoother (6 scenarios):** collision-free arrival doubled **`33.3% → 66.7%`**, max curvature **`−47.8% / −45.2%`** (mean/worst), mean safety margin **`+0.027 → +0.053 m`**
-- **v3 Dynamic Pedestrians + GPU-MPPI (RTX 5090 GPU 1):** 8-scene dynamic collision rate cut **`75.0% → 25.0%`** (success **`12.5% → 75.0%`**, arrival **`100%`**, NumPy↔CUDA `diff=0.0`); CUDA Graph cut `B=1` latency **`~38 ms → 3.598–3.713 ms`** (`13.9×` vs CPU at `K=4096`), batch peak **`675.3M traj-steps/s`** (`B=512, K=1024`) · **[DWA/MPPI Replay Viewer](https://aputongrena.github.io/demos/dwa-viewer/)**
+- **v3 GPU-MPPI + v4 PPO-RL (RTX 5090 GPU 1, 8 dynamic scenes):** `GPU-MPPI (1024)` cut collisions **`75.0% → 25.0%`** (CUDA Graph `3.598–3.713 ms`, `13.9×` vs CPU at `K=4096`, peak **`675.3M traj-steps/s`**); **`PPO-RL (v4)`** (`B=1024` / `8.0M` steps / `86.72%` held-out) achieved **`100% (8/8)` safe arrival, `0.0%` collisions, `8.81 s`, `93.2 KB` / `0.315 ms` CPU** (smoothness trade-off: `1.144` vs MPPI `0.527 rad/s²`) · **[DWA/MPPI Replay Viewer](https://aputongrena.github.io/demos/dwa-viewer/)**
 - **Engineering discipline:** simulation-time header stamping, `RTLD_GLOBAL` `.so` preload bypassing system ROS 2 installs, bounded callback draining & velocity safety clamping
 
 <div align="center">
